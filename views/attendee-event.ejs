@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title><%= event.title %></title>
+    <link rel="stylesheet" href="/main.css">
+</head>
+<body>
+
+    <h1>Attendee Event Page</h1>
+    <h2><%= event.title %></h2>
+
+    <p><%= event.description %></p>
+
+    <p>Date: <%= event.event_date %></p>
+    <p>Time: <%= event.event_time %></p>
+
+    <p>Full price ticket cost: $<%= event.full_price_cost %></p>
+    <p>Full price tickets available: <%= event.full_price_tickets %></p>
+
+    <p>Concession ticket cost: $<%= event.concession_cost %></p>
+    <p>Concession tickets available: <%= event.concession_tickets %></p>
+
+    <hr>
+
+    <% if (error) { %>
+        <div class="error-message"><%= error %></div>
+    <% } %>
+
+    <h3>Book Tickets</h3>
+
+    <form action="/attendee/event/<%= event.event_id %>/book" method="POST">
+        <label>Your Name:</label>
+        <input
+            type="text"
+            name="attendee_name"
+            value="<%= formData.attendee_name %>"
+            required
+        >
+
+        <br><br>
+
+        <label>Full Price Quantity:</label>
+        <input
+            type="number"
+            name="full_price_quantity"
+            min="0"
+            value="<%= formData.full_price_quantity %>"
+            required
+        >
+
+        <br><br>
+
+        <label>Concession Quantity:</label>
+        <input
+            type="number"
+            name="concession_quantity"
+            value="<%= formData.concession_quantity %>"
+            required
+        >
+
+        <br><br>
+
+        <button type="submit">Book Tickets</button>
+    </form>
+
+    <hr>
+
+    <h3>Join the Waitlist</h3>
+
+    <p>
+        Use this form if there are not enough tickets available for your request
+    </p>
+
+    <form action="/attendee/event/<%= event.event_id %>/waitlist" method="POST">
+        <label>Your Name:</label>
+        <input
+            type="text"
+            name="attendee_name"
+            value="<%= waitlistData.attendee_name %>"
+            required
+        >
+
+        <br><br>
+
+        <label>Full Price Quantity Wanted:</label>
+        <input
+            type="number"
+            name="full_price_quantity"
+            min="0"
+            value="<%= waitlistData.full_price_quantity %>"
+            required
+        >
+
+        <br><br>
+
+        <label>Concession Quantity Wanted:</label>
+        <input
+            type="number"
+            name="concession_quantity"
+            min="0"
+            value="<%= waitlistData.concession_quantity %>"
+            required
+        >
+
+        <br><br>
+
+        <button type="submit">Join Waitlist</button>
+    </form>
+
+    <p>
+        <a href="/attendee">Back to attendee home</a>
+    </p>
+
+</body>
+</html>

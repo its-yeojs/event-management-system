@@ -1,0 +1,25 @@
+{
+  "name": "event-management-system",
+  "version": "1.0.0",
+  "description": "An event management and ticket booking system developed for university database coursework",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build-db": "cat db_schema.sql | sqlite3 database.db",
+    "clean-db": "rm -f database.db",
+    "build-db-win": "C:\\sqlite\\sqlite3.exe database.db < db_schema.sql",
+    "clean-db-win": "if exist database.db del database.db",
+    "start": "node index.js"
+  },
+  "author": "Simon Katan",
+  "license": "ISC",
+  "dependencies": {
+    "ejs": "^3.1.8",
+    "express": "^4.18.2",
+    "sqlite3": "^6.0.1"
+  },
+  "engines": {
+    "npm": ">=8.0.0",
+    "node": ">=20.17.0"
+  }
+}

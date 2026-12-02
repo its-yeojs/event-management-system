@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Organiser Home</title>
+    <link rel="stylesheet" href="/main.css">
+</head>
+<body>
+
+    <h1><%= settings.site_name %> - Organiser Home</h1>
+    <p><%= settings.site_description %></p>
+
+    <div class="page-actions">
+        <a href="/">Back to Home</a>
+        <a href="/organiser/settings">Site Settings</a>
+
+        <form action="/organiser/create" method="POST">
+            <button type="submit">Create New Event</button>
+        </form>
+    </div>
+
+    <h2>Draft Events</h2>
+
+    <% if (draftEvents.length === 0) { %>
+        <p>No draft events yet.</p>
+    <% } else { %>
+
+        <% draftEvents.forEach(function(event) { %>
+            <div>
+                <h3><%= event.title %></h3>
+
+                <p><%= event.description %></p>
+
+                <p>Date: <%= event.event_date %></p>
+                <p>Time: <%= event.event_time %></p>
+
+                <p>Full price tickets: <%= event.full_price_tickets %></p>
+                <p>Full price cost: $<%= event.full_price_cost %></p>
+
+                <p>Concession tickets: <%= event.concession_tickets %></p>
+                <p>Concession cost: $<%= event.concession_cost %></p>
+
+                <p>Created: <%= new Date(event.created_at).toLocaleString() %></p>
+                <p>Last modified: <%= new Date(event.modified_at).toLocaleString() %></p>
+
+                <div class="event-actions">
+                    <a class="event-button" href="/organiser/edit/<%= event.event_id %>">Edit</a>
+
+                    <form action="/organiser/publish/<%= event.event_id %>" method="POST">
+                        <button type="submit" class="event-button">Publish</button>
+                    </form>
+
+                    <form action="/organiser/delete/<%= event.event_id %>" method="POST">
+                        <button type="submit" class="event-button delete-button">Delete</button>
+                    </form>
+                </div>
+            </div>
+
+            <hr>
+        <% }); %>
+
+    <% } %>
+
+    <h2>Published Events</h2>
+
+    <% if (publishedEvents.length === 0) { %>
+        <p>No published events yet.</p>
+    <% } else { %>
+
+        <% publishedEvents.forEach(function(event) { %>
+            <div>
+                <h3><%= event.title %></h3>
+
+                <p><%= event.description %></p>
+
+                <p>Date: <%= event.event_date %></p>
+                <p>Time: <%= event.event_time %></p>
+
+                <p>Full price tickets: <%= event.full_price_tickets %></p>
+                <p>Full price cost: $<%= event.full_price_cost %></p>
+
+                <p>Concession tickets: <%= event.concession_tickets %></p>
+                <p>Concession cost: $<%= event.concession_cost %></p>
+
+                <p>Created: <%= new Date(event.created_at).toLocaleString() %></p>
+                <p>Last modified: <%= new Date(event.modified_at).toLocaleString() %></p>
+                <p>Published: <%= new Date(event.published_at).toLocaleString() %></p>
+
+                <div class="event-actions">
+                    <a class="event-button" href="/organiser/edit/<%= event.event_id %>">Edit</a>
+
+                    <a class="event-button" href="/organiser/bookings/<%= event.event_id %>">View Bookings</a>
+
+                    <form action="/organiser/delete/<%= event.event_id %>" method="POST">
+                        <button type="submit" class="event-button delete-button">Delete</button>
+                    </form>
+                </div>
+
+                <p>
+                    Share link:
+                    <a href="/attendee/event/<%= event.event_id %>">
+                        /attendee/event/<%= event.event_id %>
+                    </a>
+                </p>
+            </div>
+
+            <hr>
+        <% }); %>
+
+    <% } %>
+
+</body>
+</html>

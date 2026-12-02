@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Bookings</title>
+    <link rel="stylesheet" href="/main.css">
+</head>
+<body>
+
+    <h1>Bookings for <%= event.title %></h1>
+
+    <p>Date: <%= event.event_date %></p>
+    <p>Time: <%= event.event_time %></p>
+
+    <hr>
+
+    <% if (bookings.length === 0) { %>
+
+        <p>No bookings yet for this event</p>
+
+    <% } else { %>
+
+        <h2>Booking List</h2>
+
+        <% bookings.forEach(function(booking) { %>
+            <div>
+                <p>Booking reference: <%= booking.booking_id %></p>
+                <p>Attendee name: <%= booking.attendee_name %></p>
+                <p>Full price tickets: <%= booking.full_price_quantity %></p>
+                <p>Concession tickets: <%= booking.concession_quantity %></p>
+            </div>
+
+            <hr>
+        <% }); %>
+
+    <% } %>
+
+    <h2>Waitlist</h2>
+
+    <p>Full price tickets available: <%= event.full_price_tickets %></p>
+    <p>Concession tickets available: <%= event.concession_tickets %></p>
+
+    <% if (waitlist.length === 0) { %>
+
+        <p>No one is currently on the waitlist</p>
+
+    <% } else { %>
+
+        <% waitlist.forEach(function(entry) { %>
+            <div>
+                <p>Attendee name: <%= entry.attendee_name %></p>
+                <p>Full price tickets wanted: <%= entry.full_price_quantity %></p>
+                <p>Concession tickets wanted: <%= entry.concession_quantity %></p>
+                <p>Joined: <%= new Date(entry.joined_at).toLocaleString() %></p>
+            </div>
+
+            <hr>
+        <% }); %>
+
+        <h3>Release Tickets to Waitlist</h3>
+
+        <form action="/organiser/waitlist/<%= event.event_id %>/draw" method="POST">
+
+            <label>Full Price Tickets Released:</label>
+            <input
+                type="number"
+                name="released_full_price"
+                min="0"
+                value="0"
+                required
+            >
+
+            <label>Concession Tickets Released:</label>
+            <input
+                type="number"
+                name="released_concession"
+                min="0"
+                value="0"
+                required
+            >
+
+            <button type="submit">Run Ballot</button>
+
+        </form>
+
+    <% } %>
+
+    <p>
+        <a href="/organiser">Back to organiser home</a>
+    </p>
+
+</body>
+</html>

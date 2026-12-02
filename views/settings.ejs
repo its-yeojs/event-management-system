@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Site Settings</title>
+    <link rel="stylesheet" href="/main.css">
+</head>
+<body class="settings-page">
+
+    <h1>Site Settings</h1>
+
+    <div class="settings-container">
+
+        <form action="/organiser/settings" method="POST">
+
+            <label>Site Name:</label>
+            <input type="text" name="site_name" value="<%= settings.site_name %>" required>
+
+            <label>Site Description:</label>
+            <textarea name="site_description" required><%= settings.site_description %></textarea>
+
+            <button type="submit">Save Settings</button>
+
+        </form>
+
+        <div class="settings-links">
+            <a href="/organiser">Back to Organiser Home</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

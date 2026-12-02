@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Event</title>
+    <link rel="stylesheet" href="/main.css">
+</head>
+<body class="form-page">
+
+    <h1>Edit Event</h1>
+
+    <div class="form-container">
+
+        <p>Created: <%= new Date(event.created_at).toLocaleString() %></p>
+        <p>Last modified: <%= new Date(event.modified_at).toLocaleString() %></p>
+
+        <form action="/organiser/edit/<%= event.event_id %>" method="POST">
+
+            <label>Title:</label>
+            <input type="text" name="title" value="<%= event.title %>" required>
+
+            <label>Description:</label>
+            <textarea name="description" required><%= event.description %></textarea>
+
+            <label>Event Date:</label>
+            <input type="date" name="event_date" value="<%= event.event_date %>" required>
+
+            <label>Event Time:</label>
+            <input type="time" name="event_time" value="<%= event.event_time %>" required>
+
+            <label>Full Price Tickets:</label>
+            <input type="number" name="full_price_tickets" value="<%= event.full_price_tickets %>" min="0" required>
+
+            <label>Full Price Cost:</label>
+            <input type="number" name="full_price_cost" value="<%= event.full_price_cost %>" min="0" step="0.01" required>
+
+            <label>Concession Tickets:</label>
+            <input type="number" name="concession_tickets" value="<%= event.concession_tickets %>" min="0" required>
+
+            <label>Concession Cost:</label>
+            <input type="number" name="concession_cost" value="<%= event.concession_cost %>" min="0" step="0.01" required>
+
+            <button type="submit">Save Changes</button>
+
+        </form>
+
+        <div class="form-links">
+            <a href="/organiser">Back to Organiser Home</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

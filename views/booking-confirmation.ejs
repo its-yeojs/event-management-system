@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booking Confirmation</title>
+    <link rel="stylesheet" href="/main.css">
+</head>
+<body>
+
+    <h1>Booking Confirmed</h1>
+    
+    <p>Booking reference: <%= booking.booking_id %></p>
+    <p>Thank you, <%= booking.attendee_name %>.</p>
+
+    <h2><%= booking.title %></h2>
+
+    <p>Date: <%= booking.event_date %></p>
+    <p>Time: <%= booking.event_time %></p>
+
+    <p>Full price tickets booked: <%= booking.full_price_quantity %></p>
+    <p>Concession tickets booked: <%= booking.concession_quantity %></p>
+
+
+    <p><a href="/attendee">Back to attendee home</a></p>
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Waitlist Confirmation</title>
+    <link rel="stylesheet" href="/main.css">
+</head>
+<body>
+
+    <h1>Waitlist Confirmed</h1>
+
+    <p>Thank you, <%= attendee_name %></p>
+
+    <h2><%= event.title %></h2>
+
+    <p>Date: <%= event.event_date %></p>
+    <p>Time: <%= event.event_time %></p>
+
+    <p>Full price tickets wanted: <%= full_price_quantity %></p>
+    <p>Concession tickets wanted: <%= concession_quantity %></p>
+
+    <p>Your request has been added to the event waitlist</p>
+
+    <p>
+        <a href="/attendee">Back to attendee home</a>
+    </p>
+
+</body>
+</html>

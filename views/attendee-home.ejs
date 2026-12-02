@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendee Home Page</title>
+    <link rel="stylesheet" href="/main.css">
+</head>
+<body>
+
+    <h1>Attendee Home Page</h1>
+
+    <h2><%= settings.site_name %></h2>
+    <p><%= settings.site_description %></p>
+
+    <h2>Available Events</h2>
+
+    <% if (events.length === 0) { %>
+        <p>No events are available yet.</p>
+    <% } else { %>
+
+        <% events.forEach(function(event) { %>
+            <div>
+                <h3><%= event.title %></h3>
+
+                <p><%= event.description %></p>
+
+                <p>Date: <%= event.event_date %></p>
+                <p>Time: <%= event.event_time %></p>
+
+                <div class="event-actions">
+                    <a class="event-button" href="/attendee/event/<%= event.event_id %>">View / Book</a>
+                </div>
+            </div>
+
+            <hr>
+        <% }); %>
+
+    <% } %>
+
+    <div class="page-actions">
+        <a href="/">Back to Main Home</a>
+    </div>
+
+</body>
+</html>

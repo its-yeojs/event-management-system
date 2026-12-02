@@ -1,0 +1,508 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #eef2f7;
+    color: #222;
+}
+
+/* Page header */
+h1 {
+    background-color: #1f3a5f;
+    color: white;
+    padding: 25px 30px;
+    margin: 0 0 25px 0;
+    text-align: center;
+}
+
+/* Center main page content */
+body > p,
+body > form,
+body > h2,
+body > div,
+body > hr {
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Center direct page descriptions */
+body > p {
+    text-align: center;
+}
+
+/* Section headings */
+h2 {
+    color: #1f3a5f;
+    margin-top: 35px;
+    border-bottom: 2px solid #d0d7e2;
+    padding-bottom: 8px;
+    text-align: center;
+}
+
+h3 {
+    color: #1f3a5f;
+    margin-top: 0;
+}
+
+body > h3 {
+    max-width: 900px;
+    margin: 20px auto;
+    text-align: center;
+}
+
+body > form {
+    width: 320px;
+    max-width: calc(100% - 40px);
+    margin: 20px auto;
+}
+
+body > form input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+p {
+    line-height: 1.5;
+}
+
+/* Normal links */
+a {
+    color: #1f3a5f;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* General buttons */
+button {
+    background-color: #1f3a5f;
+    color: white;
+    border: none;
+    padding: 9px 15px;
+    margin-top: 6px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+}
+
+button:hover {
+    background-color: #162a45;
+}
+
+/* Forms */
+form {
+    margin-top: 10px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+input,
+textarea,
+select {
+    display: block;
+    padding: 9px;
+    margin-top: 6px;
+    margin-bottom: 14px;
+    width: 320px;
+    max-width: 100%;
+    border: 1px solid #bfc7d5;
+    border-radius: 5px;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+}
+
+textarea {
+    min-height: 100px;
+}
+
+label {
+    font-weight: bold;
+}
+
+/* Lines */
+hr {
+    border: none;
+    border-top: 1px solid #d0d7e2;
+    margin-top: 25px;
+    margin-bottom: 25px;
+}
+
+/* Event cards / page content cards */
+body > div {
+    background-color: white;
+    padding: 20px;
+    margin-top: 18px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    border: 1px solid #d9e0ea;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+/* Top page action buttons */
+.page-actions {
+    max-width: 900px;
+    margin: 20px auto 30px auto;
+    text-align: center;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+
+.page-actions a,
+.page-actions button {
+    display: inline-block;
+    width: 150px;
+    height: 42px;
+    line-height: 42px;
+    box-sizing: border-box;
+    background-color: #1f3a5f;
+    color: white;
+    padding: 0;
+    margin: 6px;
+    border-radius: 6px;
+    border: none;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    cursor: pointer;
+}
+
+.page-actions a:hover,
+.page-actions button:hover {
+    background-color: #162a45;
+    text-decoration: none;
+}
+
+.page-actions form {
+    display: inline-block;
+    margin: 0;
+}
+
+/* Event action buttons inside cards */
+.event-actions {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 18px 0;
+    text-align: center;
+}
+
+.event-actions form {
+    display: inline-block;
+    margin: 0;
+}
+
+.event-button {
+    display: inline-block;
+    width: 130px;
+    height: 38px;
+    line-height: 38px;
+    box-sizing: border-box;
+    background-color: #1f3a5f;
+    color: white;
+    padding: 0;
+    margin: 6px;
+    border-radius: 5px;
+    border: none;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    cursor: pointer;
+}
+
+.event-button:hover {
+    background-color: #162a45;
+    text-decoration: none;
+}
+
+/* Delete button */
+.delete-button {
+    background-color: #8b1e1e;
+}
+
+.delete-button:hover {
+    background-color: #681616;
+}
+
+/* Center content inside event cards */
+body > div:not(.page-actions):not(.home-container):not(.home-links):not(.settings-container):not(.settings-links) {
+    text-align: center;
+}
+
+/* Center forms/buttons inside event cards */
+body > div form {
+    text-align: center;
+}
+
+/* Home page layout */
+.home-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+}
+
+.home-container {
+    background-color: white;
+    width: 80%;
+    max-width: 800px;
+    min-height: 420px;
+    padding: 50px;
+    border-radius: 10px;
+    border: 1px solid #d9e0ea;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+    text-align: center;
+}
+
+.home-container h1 {
+    background-color: transparent;
+    color: #1f3a5f;
+    padding: 0;
+    margin-bottom: 60px;
+    font-size: 42px;
+}
+
+.home-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 35px;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+
+.home-links a {
+    display: block;
+    width: 70%;
+    max-width: 500px;
+    background-color: #1f3a5f;
+    color: white;
+    padding: 22px;
+    border-radius: 8px;
+    font-size: 22px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.home-links a:hover {
+    background-color: #162a45;
+    text-decoration: none;
+}
+
+/* Site settings page layout */
+.settings-page {
+    background-color: #eef2f7;
+    min-height: 100vh;
+    padding: 0;
+}
+
+/* Keep the Site Settings title in the same blue header style */
+.settings-page h1 {
+    background-color: #1f3a5f;
+    color: white;
+    padding: 25px 30px;
+    margin: 0 0 50px 0;
+    text-align: center;
+}
+
+/* White card for the settings form */
+.settings-container {
+    background-color: white;
+    width: 80%;
+    max-width: 800px;
+    padding: 50px;
+    border-radius: 10px;
+    border: 1px solid #d9e0ea;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+    text-align: center;
+    margin: 0 auto 50px auto;
+}
+
+.settings-container form {
+    margin: 0;
+}
+
+.settings-container label {
+    display: block;
+    color: #1f3a5f;
+    font-weight: bold;
+    font-size: 16px;
+    text-align: left;
+    width: 70%;
+    max-width: 500px;
+    margin: 20px auto 8px auto;
+}
+
+.settings-container input,
+.settings-container textarea {
+    width: 70%;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 15px;
+}
+
+.settings-container textarea {
+    min-height: 120px;
+}
+
+.settings-container button {
+    width: 70%;
+    max-width: 500px;
+    height: 48px;
+    margin-top: 25px;
+    font-size: 16px;
+}
+
+.settings-links {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin-top: 35px;
+}
+
+.settings-links a {
+    display: block;
+    width: 70%;
+    max-width: 500px;
+    background-color: #1f3a5f;
+    color: white;
+    padding: 16px;
+    border-radius: 8px;
+    font-size: 16px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 0 auto;
+}
+
+.settings-links a:hover {
+    background-color: #162a45;
+    text-decoration: none;
+}
+
+/* General form page layout */
+.form-page {
+    background-color: #eef2f7;
+    min-height: 100vh;
+    padding: 0;
+}
+
+.form-page h1 {
+    background-color: #1f3a5f;
+    color: white;
+    padding: 25px 30px;
+    margin: 0 0 50px 0;
+    text-align: center;
+}
+
+.form-container {
+    background-color: white;
+    width: 80%;
+    max-width: 800px;
+    padding: 50px;
+    border-radius: 10px;
+    border: 1px solid #d9e0ea;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+    text-align: center;
+    margin: 0 auto 50px auto;
+}
+
+.form-container p {
+    color: #222;
+    text-align: center;
+}
+
+.form-container form {
+    margin: 0;
+}
+
+.form-container label {
+    display: block;
+    color: #1f3a5f;
+    font-weight: bold;
+    font-size: 16px;
+    text-align: left;
+    width: 70%;
+    max-width: 500px;
+    margin: 20px auto 8px auto;
+}
+
+.form-container input,
+.form-container textarea {
+    width: 70%;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 15px;
+}
+
+.form-container textarea {
+    min-height: 120px;
+}
+
+.form-container button {
+    width: 70%;
+    max-width: 500px;
+    height: 48px;
+    margin-top: 25px;
+    font-size: 16px;
+}
+
+.form-links {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin-top: 35px;
+}
+
+.form-links a {
+    display: block;
+    width: 70%;
+    max-width: 500px;
+    background-color: #1f3a5f;
+    color: white;
+    padding: 16px;
+    border-radius: 8px;
+    font-size: 16px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 0 auto;
+}
+
+.form-links a:hover {
+    background-color: #162a45;
+    text-decoration: none;
+}
+
+.error-message {
+    width: 320px;
+    max-width: calc(100% - 40px);
+    box-sizing: border-box;
+    margin: 15px auto 25px auto;
+    padding: 12px;
+    background-color: #f8dddd;
+    color: #8b1e1e;
+    border: 1px solid #d99b9b;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: bold;
+}
